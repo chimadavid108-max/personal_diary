@@ -66,6 +66,10 @@ class Diary:
         self.__require_unlock()
         return [e for e in self.__entries.values() if e.mood == mood]
 
+    def search_by_tag(self,tag):
+        self.__require_unlock()
+        return [e for e in self.__entries.values() if tag in e.tags]
+
     def entry_count(self):
         return len(self.__entries)
 
