@@ -82,7 +82,7 @@ def collect_input():
         if line.strip() == "END":
             break
         content_lines.append(line)
-    content = "\n  ".join(content_lines).strip()
+    content = "\n".join(content_lines).strip()
 
     mood = input("  Mood (happy/neutral/sad/excited/anxious): ").strip().lower()
     if mood not in VALID_MOODS:
