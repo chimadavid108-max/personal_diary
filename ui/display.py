@@ -20,7 +20,7 @@ def print_entry(entry):
     print(f"  📅 {date}  {entry.MOOD_EMOJI.get(entry.mood, '❔')} {entry.mood}")
     print(f"  🏷️ {', '.join(entry.tags) if entry.tags else 'No tag'}")
     print(line())
-    print(f"  {entry.content}")
+    print(f"{entry.content}")
     print(line())
 
 
