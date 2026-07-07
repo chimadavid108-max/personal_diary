@@ -41,24 +41,34 @@ def search_menu(diary):
         print("  1. By keyword")
         print("  2. By date (YYYY-MM-DD)")
         print("  3. By mood")
+        print("  4. By tag")
         print("  0. Back")
         print(line("-"))
 
         choice = input("  Choose: ").strip()
+
         if choice == "1":
-            keyword = input("\n  Keyword: ").strip()
+            keyword = input("\n  Keyword: ").lower().strip()
             return diary.search_by_keyword(keyword), f"By keyword '{keyword}'"
+
         elif choice == "2":
             date = input("  Date (YYYY-MM-DD): ").strip()
             return diary.search_by_date(date), f"By date '{date}'"
+
         elif choice == "3":
-            mood = input("  Mood: ").strip()
+            mood = input("  Mood: ").lower().strip()
             return diary.search_by_mood(mood), f"By mood '{mood}'"
+
+        elif choice == "4":
+            tag = input("\n  Tag: ").lower().strip()
+            return diary.search_by_tag(tag), f"By tag '{tag}'"
+
         elif choice == "0":
             return "B", "back"
+
         else:
             print("\n  ❌ Invalid choice.")
-            progress_bar(1)
+            time.sleep(1)
             clear_screen()
 
 
