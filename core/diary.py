@@ -54,21 +54,9 @@ class Diary:
         entries = [e for e in self.__entries.values()]
         return sorted(entries, key=lambda e: e.created_at, reverse=True)
 
-    def search_by_keyword(self, keyword):
+    def search(self, predicate):
         self.__require_unlock()
-        return [e for e in self.__entries.values() if e.matches_keyword(keyword)]
-
-    def search_by_date(self, date):
-        self.__require_unlock()
-        return [e for e in self.__entries.values() if e.matches_date(date)]
-
-    def search_by_mood(self, mood):
-        self.__require_unlock()
-        return [e for e in self.__entries.values() if e.mood == mood]
-
-    def search_by_tag(self,tag):
-        self.__require_unlock()
-        return [e for e in self.__entries.values() if tag in e.tags]
+        return [e for e in self.__entries.values() if predicate(e)]
 
     def entry_count(self):
         return len(self.__entries)
