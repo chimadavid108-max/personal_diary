@@ -49,19 +49,19 @@ def search_menu(diary):
 
         if choice == "1":
             keyword = input("\n  Keyword: ").lower().strip()
-            return diary.search_by_keyword(keyword), f"By keyword '{keyword}'"
+            return diary.search(lambda e: e.matches_keyword(keyword)), f"By keyword '{keyword}'"
 
         elif choice == "2":
             date = input("  Date (YYYY-MM-DD): ").strip()
-            return diary.search_by_date(date), f"By date '{date}'"
+            return diary.search(lambda e: e.matches_date(date)), f"By date '{date}'"
 
         elif choice == "3":
             mood = input("  Mood: ").lower().strip()
-            return diary.search_by_mood(mood), f"By mood '{mood}'"
+            return diary.search(lambda e: e.mood == mood), f"By mood '{mood}'"
 
         elif choice == "4":
             tag = input("\n  Tag: ").lower().strip()
-            return diary.search_by_tag(tag), f"By tag '{tag}'"
+            return diary.search(lambda e: tag in e.tags), f"By tag '{tag}'"
 
         elif choice == "0":
             return "B", "back"
