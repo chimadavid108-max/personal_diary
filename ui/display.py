@@ -31,7 +31,7 @@ def print_entries_list(entries):
 
     if entries:
         for i, entry in enumerate(entries, 1):
-            print(f"  {i}. [{entry.entry_id}] {entry} ")
+            print(f"  {i}. {entry} ")
     else:
         print("  🗒️ No entries yet.")
     print(line())
@@ -41,10 +41,10 @@ def print_menu():
     print("\n" + line())
     print("  📓 PERSONAL DIARY — MAIN MENU")
     print(line())
-    print("  1. ✏️  Write new entry")
+    print("  1. 📝  Write new entry")
     print("  2. 📖  View all entries")
     print("  3. 🔍  Search entries")
-    print("  4. 🗑️  Delete entry")
+    print("  4. ↗️  Delete entry")
     print("  5. 📊  Stats")
     print("  6. 📋  Open entry")
     print("  0. 💾  Save & Exit")
