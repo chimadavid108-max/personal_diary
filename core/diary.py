@@ -82,13 +82,13 @@ class Diary:
         self.__next_id += 1
         return entry
     
-    @validate_id
     @login_required
+    @validate_id
     def get_entry(self, entry_id):
         return self.__entries[entry_id]
     
-    @validate_id
     @login_required
+    @validate_id
     def delete_entry(self, entry_id):
         return self.__entries.pop(entry_id)
 
