@@ -20,15 +20,6 @@ def validate_id(func):
     return wrapper
 
 
-def validate_entry(func):
-    @functools.wraps(func)
-    def wrapper(self, title, content, *args, **kwargs):
-        if not title.strip() or not content.strip():
-            raise InvalidEntryError("Title or content cannot be empty.")
-        return func(self, title, content, *args, **kwargs)
-    return wrapper
-
-
 def login_required(func):
     @functools.wraps(func)
     def wrapper(self, *args, **kwargs):
