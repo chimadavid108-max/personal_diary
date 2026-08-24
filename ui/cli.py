@@ -169,8 +169,13 @@ def run(title):
                 clear_screen()
                 print_entry(entry)
 
+            elif choice == "7":
+                diary.undo_entry()
+                save_diary(DIARY_FILE, diary, password)
+                print("  ✅ Undone Entry.")
+
             elif choice == "0":
-                a = input("\n  ↩️ ️Exit? (yes/no): ").strip().lower()
+                a = input("\n  Exit? (yes/no): ").strip().lower()
                 if a in ["y", "yes"]:
                     save_diary(DIARY_FILE, diary, password)
                     print("  👋 Goodbye\n")

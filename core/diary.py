@@ -1,4 +1,6 @@
+import copy
 import functools
+
 from exceptions import (
     EntryNotFoundError,
     InvalidEntryError,
@@ -8,13 +10,13 @@ from exceptions import (
 from core.models import Entry
 from core.security import hash_password, verify_password
 
-# ───── Decorators ────────────────────────────────
 
+# ───── Decorators ────────────────────────────────
 def validate_id(func):
     @functools.wraps(func)
     def wrapper(self, entry_id, *args, **kwargs):
-        entry_id = entry_id.upper()
-        if entry_id not in self.__entries:
+        entry_id = entry_id.strip().upper()
+        if entry_id not in self._Diary__entries:
             raise EntryNotFoundError(f"No entry found with '{entry_id}'.")
         return func(self, entry_id, *args, **kwargs)
     return wrapper
@@ -29,6 +31,7 @@ def login_required(func):
             )
         return func(self, *args, **kwargs)
     return wrapper
+# ─────────────────────────────────────——————————————
 
 
 class DiarySession:
@@ -50,6 +53,7 @@ class Diary:
         self.__entries = {}
         self.__next_id = 1
         self.__password_hash = None
+        self.__history = []
 
     def set_password(self, password):
         if self.__password_hash is not None:
@@ -68,30 +72,37 @@ class Diary:
             entry.entry_id = f"E{self.__next_id:03d}"
         entry = Entry(title, content, mood, tags)
         _set_entry_id(entry)
-
+        
+        self.__history.append(copy.deepcopy(self.__entries))
         self.__entries[entry.entry_id] = entry
         self.__next_id += 1
         return entry
+
+    def undo_entry(self):
+        if not self.__history:
+            raise DiaryError("Nothing to undo.")
+        self.__entries = self.__history.pop()
     
-    @login_required
     @validate_id
+    @login_required
     def get_entry(self, entry_id):
         return self.__entries[entry_id]
     
-    @login_required
     @validate_id
+    @login_required
     def delete_entry(self, entry_id):
         return self.__entries.pop(entry_id)
 
     @login_required
     def all_entries(self):
-        entries = [e for e in self.__entries.values()]
+        entries = (e for e in self.__entries.values())
         return sorted(entries, key=lambda e: e.created_at, reverse=True)
     
     @login_required
     def search(self, predicate):
         return [e for e in self.__entries.values() if predicate(e)]
-
+    
+    # ───── SETUP HELPERS ───────────────────────────────
     def get_password(self):
         return self.__password_hash
 

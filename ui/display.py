@@ -47,6 +47,7 @@ def print_menu():
     print("  4. ↗️  Delete entry")
     print("  5. 📊  Stats")
     print("  6. 📋  Open entry")
+    print("  7. ⬅️  Undo entry")
     print("  0. 💾  Save & Exit")
     print(line())
 
