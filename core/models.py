@@ -45,4 +45,6 @@ class Entry:
     def __str__(self):
         date = datetime.fromisoformat(self.created_at).strftime("%d %b %Y")
         title = self.title[:18] + "..." if len(self.title) > 20 else self.title
-        return f"[{self.entry_id}] {date} {self.MOOD_EMOJI.get(self.mood, '❔')} {title}"
+        return (
+            f"[{self.entry_id}] {date} {self.MOOD_EMOJI.get(self.mood, '❔')} {title}"
+        )

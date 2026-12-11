@@ -49,7 +49,10 @@ def search_menu(diary):
 
         if choice == "1":
             keyword = input("\n  Keyword: ").lower().strip()
-            return diary.search(lambda e: e.matches_keyword(keyword)), f"By keyword '{keyword}'"
+            return (
+                diary.search(lambda e: e.matches_keyword(keyword)),
+                f"By keyword '{keyword}'",
+            )
 
         elif choice == "2":
             date = input("  Date (YYYY-MM-DD): ").strip()
